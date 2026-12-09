@@ -1,0 +1,23 @@
+{
+  "schema_version": "options_alpha_bench_v2_real_1.0",
+  "synthetic_fixture": true,
+  "note": "100% synthetic anonymized offline fixture for tests and quickstart demos. Not real market/OPRA data.",
+  "generated_at_utc": "2026-01-01T00:00:00+00:00",
+  "archive_root": "fixtures/v21_synthetic/opra_archive",
+  "counts": {
+    "n_setups": 24,
+    "n_tickers": 4,
+    "n_dates": 6,
+    "n_with_etf_2x": 23
+  },
+  "files": {
+    "setups_v2_real.json": {
+      "sha256": "6f93e0ecbbfb47bedc687ce7f9a2cde982bb7b352c0585604e374e6a7747ec99",
+      "bytes": 41655
+    },
+    "counterfactuals_v2_real.json": {
+      "sha256": "b5d7f73e9bbc6307f26f0bc6b51d3ef14e8e3f1ce0e096f66644715e8b8a999e",
+      "bytes": 163075
+    }
+  }
+}

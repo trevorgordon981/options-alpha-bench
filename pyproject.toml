@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "options-alpha-bench"
+version = "2.1.0"
+description = "Multi-vehicle real-OPRA + 2x ETF options trading and LLM evaluation benchmark with anti-gaming scorecard."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+legacy-yfinance = ["yfinance>=0.2"]
+
+[project.urls]
+Homepage = "https://github.com/trevorgordon981/options-alpha-bench"
+Repository = "https://github.com/trevorgordon981/options-alpha-bench"
+
+[project.scripts]
+options-alpha-bench = "v2_real.bench_v2:main"
+options-alpha-score = "v2_real.scorer_v21:main"
+options-alpha-gen-setups = "v2_real.gen_setups:main"
+
+[tool.setuptools.packages.find]
+include = ["v2_real*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

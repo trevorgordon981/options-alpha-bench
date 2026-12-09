@@ -23,7 +23,7 @@ except ImportError:  # pragma: no cover - optional for offline/unit-test environ
 
 CACHE_SCHEMA_VERSION = 2
 CACHE_DIR = os.environ.get(
-    "BYRON_CACHE",
+    "OPTIONS_ALPHA_CACHE",
     os.path.join(os.path.dirname(os.path.abspath(__file__)), ".pxcache"),
 )
 
@@ -33,7 +33,7 @@ _ACTIVE_SNAPSHOT: ContextVar["PriceSnapshot | None"] = ContextVar(
 
 
 def _get_cache_dir() -> str:
-    path = os.environ.get("BYRON_CACHE") or CACHE_DIR
+    path = os.environ.get("OPTIONS_ALPHA_CACHE") or CACHE_DIR
     os.makedirs(path, exist_ok=True)
     return path
 
@@ -391,7 +391,7 @@ def get_closes(
         if yf is None:
             raise RuntimeError(
                 "yfinance is not installed and requested dates are not in cache; "
-                "install yfinance or populate BYRON_CACHE from fixtures."
+                "install yfinance or populate OPTIONS_ALPHA_CACHE from fixtures."
             )
         lo = min(start, cache.get("_start", start))
         hi = max(end, cache.get("_end", end))

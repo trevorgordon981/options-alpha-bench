@@ -1,5 +1,5 @@
 """
-MODEL-IN-THE-LOOP construction scoring — Track 1 of Byron Bench.
+MODEL-IN-THE-LOOP construction scoring — Track 1 of options-alpha-bench.
 
 For each mechanical setup we hand the model the market context available at the
 entry date and ask it to construct ONE defined-risk options trade as strict JSON.

@@ -1,0 +1,1605 @@
+[
+  {
+    "setup_id": "SYN_A_2024-06-03",
+    "ticker": "SYN_A",
+    "entry_date": "2024-06-03",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_A2X",
+    "underlying": {
+      "as_of_date": "2024-06-03",
+      "close": 1311.0135,
+      "ret_5d": 0.00774,
+      "ret_20d": -0.03595,
+      "ret_60d": -0.00826,
+      "rvol_20d": 0.2929,
+      "rvol_60d": 0.26136,
+      "sma20": 1322.7059,
+      "sma50": 1302.8084,
+      "sma200": 1223.6146,
+      "price_vs_sma20_pct": -0.88,
+      "price_vs_sma50_pct": 0.63,
+      "price_vs_sma200_pct": 7.14,
+      "rsi14": 50.19,
+      "dd_from_60d_high_pct": -7.23,
+      "trend_regime": "chop",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.46,
+      "iv_90d": 0.44,
+      "iv_180d": 0.4252,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 50.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "mid",
+      "n_liquid_atm_contracts": 22,
+      "underlying_price_opra": 1311.0135
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_A2X",
+      "etf_2x_close": 44.187,
+      "etf_2x_ret_20d": -0.08209,
+      "etf_2x_rvol_20d": 0.58346,
+      "vol_drag_diff_20d": -0.01019,
+      "vol_drag_ratio_20d": 1.142
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 657.2021,
+        "ret_5d": 0.0203,
+        "ret_20d": -0.01867,
+        "rvol_20d": 0.15712,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 530.5543,
+        "ret_5d": 0.01586,
+        "ret_20d": 0.03014,
+        "rvol_20d": 0.14668,
+        "trend_regime": "uptrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_B_2024-06-03",
+    "ticker": "SYN_B",
+    "entry_date": "2024-06-03",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_B2X",
+    "underlying": {
+      "as_of_date": "2024-06-03",
+      "close": 119.4953,
+      "ret_5d": 0.05458,
+      "ret_20d": 0.00802,
+      "ret_60d": -0.03032,
+      "rvol_20d": 0.28056,
+      "rvol_60d": 0.29491,
+      "sma20": 116.8163,
+      "sma50": 120.0423,
+      "sma200": 108.4027,
+      "price_vs_sma20_pct": 2.29,
+      "price_vs_sma50_pct": -0.46,
+      "price_vs_sma200_pct": 10.23,
+      "rsi14": 53.25,
+      "dd_from_60d_high_pct": -8.93,
+      "trend_regime": "chop",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.4,
+      "iv_90d": 0.38,
+      "iv_180d": 0.3652,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 82.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "high",
+      "n_liquid_atm_contracts": 20,
+      "underlying_price_opra": 119.4953
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_B2X",
+      "etf_2x_close": 564.7012,
+      "etf_2x_ret_20d": 0.00764,
+      "etf_2x_rvol_20d": 0.56354,
+      "vol_drag_diff_20d": -0.0084,
+      "vol_drag_ratio_20d": null
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 657.2021,
+        "ret_5d": 0.0203,
+        "ret_20d": -0.01867,
+        "rvol_20d": 0.15712,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 530.5543,
+        "ret_5d": 0.01586,
+        "ret_20d": 0.03014,
+        "rvol_20d": 0.14668,
+        "trend_regime": "uptrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_C_2024-06-03",
+    "ticker": "SYN_C",
+    "entry_date": "2024-06-03",
+    "sector": "megacap_tech",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": false,
+    "etf_2x_symbol": null,
+    "underlying": {
+      "as_of_date": "2024-06-03",
+      "close": 141.2248,
+      "ret_5d": 0.03764,
+      "ret_20d": 0.03067,
+      "ret_60d": 0.00624,
+      "rvol_20d": 0.18726,
+      "rvol_60d": 0.18532,
+      "sma20": 137.7991,
+      "sma50": 135.1023,
+      "sma200": 159.3032,
+      "price_vs_sma20_pct": 2.49,
+      "price_vs_sma50_pct": 4.53,
+      "price_vs_sma200_pct": -11.35,
+      "rsi14": 61.98,
+      "dd_from_60d_high_pct": -0.43,
+      "trend_regime": "uptrend",
+      "vol_regime": "low"
+    },
+    "option_surface": {
+      "iv_30d": 0.32,
+      "iv_90d": 0.3,
+      "iv_180d": 0.285,
+      "term_structure_slope": 0.035,
+      "skew_25d": null,
+      "median_atm_spread_pct": 2.37,
+      "iv_rank_252d": 20.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "low",
+      "n_liquid_atm_contracts": 14,
+      "underlying_price_opra": 141.2248
+    },
+    "etf_2x_context": {
+      "has_etf_2x": false,
+      "etf_2x_symbol": null
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 657.2021,
+        "ret_5d": 0.0203,
+        "ret_20d": -0.01867,
+        "rvol_20d": 0.15712,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 530.5543,
+        "ret_5d": 0.01586,
+        "ret_20d": 0.03014,
+        "rvol_20d": 0.14668,
+        "trend_regime": "uptrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_IDX_2024-06-03",
+    "ticker": "SYN_IDX",
+    "entry_date": "2024-06-03",
+    "sector": "index",
+    "is_etf": true,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_IDX2X",
+    "underlying": {
+      "as_of_date": "2024-06-03",
+      "close": 657.2021,
+      "ret_5d": 0.0203,
+      "ret_20d": -0.01867,
+      "ret_60d": 0.00494,
+      "rvol_20d": 0.15712,
+      "rvol_60d": 0.14275,
+      "sma20": 663.4654,
+      "sma50": 668.3662,
+      "sma200": 628.6996,
+      "price_vs_sma20_pct": -0.94,
+      "price_vs_sma50_pct": -1.67,
+      "price_vs_sma200_pct": 4.53,
+      "rsi14": 46.16,
+      "dd_from_60d_high_pct": -5.2,
+      "trend_regime": "chop",
+      "vol_regime": "low"
+    },
+    "option_surface": {
+      "iv_30d": 0.18,
+      "iv_90d": 0.16,
+      "iv_180d": 0.145,
+      "term_structure_slope": 0.035,
+      "skew_25d": 0.001,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 20.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "low",
+      "n_liquid_atm_contracts": 10,
+      "underlying_price_opra": 657.2021
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_IDX2X",
+      "etf_2x_close": 151.7755,
+      "etf_2x_ret_20d": -0.03958,
+      "etf_2x_rvol_20d": 0.32236,
+      "vol_drag_diff_20d": -0.00224,
+      "vol_drag_ratio_20d": 1.06
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 657.2021,
+        "ret_5d": 0.0203,
+        "ret_20d": -0.01867,
+        "rvol_20d": 0.15712,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 530.5543,
+        "ret_5d": 0.01586,
+        "ret_20d": 0.03014,
+        "rvol_20d": 0.14668,
+        "trend_regime": "uptrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_A_2024-08-01",
+    "ticker": "SYN_A",
+    "entry_date": "2024-08-01",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_A2X",
+    "underlying": {
+      "as_of_date": "2024-08-01",
+      "close": 119.46,
+      "ret_5d": 0.0069,
+      "ret_20d": -0.08047,
+      "ret_60d": -0.14504,
+      "rvol_20d": 0.33658,
+      "rvol_60d": 0.27429,
+      "sma20": 120.0495,
+      "sma50": 125.7195,
+      "sma200": 122.1425,
+      "price_vs_sma20_pct": -0.49,
+      "price_vs_sma50_pct": -4.98,
+      "price_vs_sma200_pct": -2.2,
+      "rsi14": 44.84,
+      "dd_from_60d_high_pct": -15.47,
+      "trend_regime": "downtrend",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.58,
+      "iv_90d": 0.5602,
+      "iv_180d": 0.5452,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.001,
+      "median_atm_spread_pct": 2.38,
+      "iv_rank_252d": 82.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "high",
+      "n_liquid_atm_contracts": 24,
+      "underlying_price_opra": 119.46
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_A2X",
+      "etf_2x_close": 36.381,
+      "etf_2x_ret_20d": -0.16512,
+      "etf_2x_rvol_20d": 0.6732,
+      "vol_drag_diff_20d": -0.00418,
+      "vol_drag_ratio_20d": 1.026
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 685.0756,
+        "ret_5d": 0.0372,
+        "ret_20d": 0.0345,
+        "rvol_20d": 0.23451,
+        "trend_regime": "uptrend"
+      },
+      "SYN_TECH": {
+        "close": 512.1252,
+        "ret_5d": -0.00411,
+        "ret_20d": 0.01175,
+        "rvol_20d": 0.2281,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_B_2024-08-01",
+    "ticker": "SYN_B",
+    "entry_date": "2024-08-01",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_B2X",
+    "underlying": {
+      "as_of_date": "2024-08-01",
+      "close": 117.3967,
+      "ret_5d": -0.02556,
+      "ret_20d": 0.0649,
+      "ret_60d": -0.01711,
+      "rvol_20d": 0.35525,
+      "rvol_60d": 0.31079,
+      "sma20": 117.2204,
+      "sma50": 116.3647,
+      "sma200": 113.1064,
+      "price_vs_sma20_pct": 0.15,
+      "price_vs_sma50_pct": 0.89,
+      "price_vs_sma200_pct": 3.79,
+      "rsi14": 50.82,
+      "dd_from_60d_high_pct": -6.47,
+      "trend_regime": "uptrend",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.52,
+      "iv_90d": 0.5,
+      "iv_180d": 0.4852,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 20.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "low",
+      "n_liquid_atm_contracts": 24,
+      "underlying_price_opra": 117.3967
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_B2X",
+      "etf_2x_close": 532.3128,
+      "etf_2x_ret_20d": 0.11886,
+      "etf_2x_rvol_20d": 0.70559,
+      "vol_drag_diff_20d": -0.01094,
+      "vol_drag_ratio_20d": 0.916
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 685.0756,
+        "ret_5d": 0.0372,
+        "ret_20d": 0.0345,
+        "rvol_20d": 0.23451,
+        "trend_regime": "uptrend"
+      },
+      "SYN_TECH": {
+        "close": 512.1252,
+        "ret_5d": -0.00411,
+        "ret_20d": 0.01175,
+        "rvol_20d": 0.2281,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_C_2024-08-01",
+    "ticker": "SYN_C",
+    "entry_date": "2024-08-01",
+    "sector": "megacap_tech",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_C2X",
+    "underlying": {
+      "as_of_date": "2024-08-01",
+      "close": 144.8843,
+      "ret_5d": -0.03659,
+      "ret_20d": 0.0519,
+      "ret_60d": 0.05183,
+      "rvol_20d": 0.24722,
+      "rvol_60d": 0.22484,
+      "sma20": 146.3099,
+      "sma50": 142.6936,
+      "sma200": 151.9432,
+      "price_vs_sma20_pct": -0.97,
+      "price_vs_sma50_pct": 1.54,
+      "price_vs_sma200_pct": -4.65,
+      "rsi14": 48.1,
+      "dd_from_60d_high_pct": -6.49,
+      "trend_regime": "chop",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.36,
+      "iv_90d": 0.34,
+      "iv_180d": 0.325,
+      "term_structure_slope": 0.035,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.41,
+      "iv_rank_252d": 50.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "mid",
+      "n_liquid_atm_contracts": 18,
+      "underlying_price_opra": 144.8843
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_C2X",
+      "etf_2x_close": 40.1944,
+      "etf_2x_ret_20d": 0.09522,
+      "etf_2x_rvol_20d": 0.49153,
+      "vol_drag_diff_20d": -0.00858,
+      "vol_drag_ratio_20d": 0.917
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 685.0756,
+        "ret_5d": 0.0372,
+        "ret_20d": 0.0345,
+        "rvol_20d": 0.23451,
+        "trend_regime": "uptrend"
+      },
+      "SYN_TECH": {
+        "close": 512.1252,
+        "ret_5d": -0.00411,
+        "ret_20d": 0.01175,
+        "rvol_20d": 0.2281,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_IDX_2024-08-01",
+    "ticker": "SYN_IDX",
+    "entry_date": "2024-08-01",
+    "sector": "index",
+    "is_etf": true,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_IDX2X",
+    "underlying": {
+      "as_of_date": "2024-08-01",
+      "close": 685.0756,
+      "ret_5d": 0.0372,
+      "ret_20d": 0.0345,
+      "ret_60d": 0.01303,
+      "rvol_20d": 0.23451,
+      "rvol_60d": 0.1754,
+      "sma20": 656.7388,
+      "sma50": 658.8846,
+      "sma200": 643.4516,
+      "price_vs_sma20_pct": 4.31,
+      "price_vs_sma50_pct": 3.98,
+      "price_vs_sma200_pct": 6.47,
+      "rsi14": 62.8,
+      "dd_from_60d_high_pct": -0.97,
+      "trend_regime": "uptrend",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.26,
+      "iv_90d": 0.24,
+      "iv_180d": 0.225,
+      "term_structure_slope": 0.035,
+      "skew_25d": null,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 50.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "mid",
+      "n_liquid_atm_contracts": 10,
+      "underlying_price_opra": 685.0756
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_IDX2X",
+      "etf_2x_close": 162.3604,
+      "etf_2x_ret_20d": 0.06097,
+      "etf_2x_rvol_20d": 0.47033,
+      "vol_drag_diff_20d": -0.00803,
+      "vol_drag_ratio_20d": 0.884
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 685.0756,
+        "ret_5d": 0.0372,
+        "ret_20d": 0.0345,
+        "rvol_20d": 0.23451,
+        "trend_regime": "uptrend"
+      },
+      "SYN_TECH": {
+        "close": 512.1252,
+        "ret_5d": -0.00411,
+        "ret_20d": 0.01175,
+        "rvol_20d": 0.2281,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_A_2024-10-01",
+    "ticker": "SYN_A",
+    "entry_date": "2024-10-01",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_A2X",
+    "underlying": {
+      "as_of_date": "2024-10-01",
+      "close": 127.2113,
+      "ret_5d": 0.01432,
+      "ret_20d": 0.14981,
+      "ret_60d": 0.06448,
+      "rvol_20d": 0.28067,
+      "rvol_60d": 0.301,
+      "sma20": 121.6862,
+      "sma50": 116.9701,
+      "sma200": 122.968,
+      "price_vs_sma20_pct": 4.54,
+      "price_vs_sma50_pct": 8.76,
+      "price_vs_sma200_pct": 3.45,
+      "rsi14": 63.33,
+      "dd_from_60d_high_pct": -0.87,
+      "trend_regime": "uptrend",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.42,
+      "iv_90d": 0.4,
+      "iv_180d": 0.3852,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 20.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "low",
+      "n_liquid_atm_contracts": 20,
+      "underlying_price_opra": 127.2113
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_A2X",
+      "etf_2x_close": 40.1942,
+      "etf_2x_ret_20d": 0.30884,
+      "etf_2x_rvol_20d": 0.56014,
+      "vol_drag_diff_20d": 0.00922,
+      "vol_drag_ratio_20d": 1.031
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 728.8609,
+        "ret_5d": 0.03142,
+        "ret_20d": 0.03847,
+        "rvol_20d": 0.12827,
+        "trend_regime": "uptrend"
+      },
+      "SYN_TECH": {
+        "close": 536.9517,
+        "ret_5d": -0.01122,
+        "ret_20d": 0.03912,
+        "rvol_20d": 0.1325,
+        "trend_regime": "uptrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_B_2024-10-01",
+    "ticker": "SYN_B",
+    "entry_date": "2024-10-01",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_B2X",
+    "underlying": {
+      "as_of_date": "2024-10-01",
+      "close": 113.9757,
+      "ret_5d": -0.02219,
+      "ret_20d": -0.05954,
+      "ret_60d": -0.01619,
+      "rvol_20d": 0.40905,
+      "rvol_60d": 0.35562,
+      "sma20": 115.9551,
+      "sma50": 119.6187,
+      "sma200": 116.2741,
+      "price_vs_sma20_pct": -1.71,
+      "price_vs_sma50_pct": -4.72,
+      "price_vs_sma200_pct": -1.98,
+      "rsi14": 43.96,
+      "dd_from_60d_high_pct": -11.89,
+      "trend_regime": "downtrend",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.47,
+      "iv_90d": 0.45,
+      "iv_180d": 0.4352,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.41,
+      "iv_rank_252d": 50.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "mid",
+      "n_liquid_atm_contracts": 22,
+      "underlying_price_opra": 113.9757
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_B2X",
+      "etf_2x_close": 486.0964,
+      "etf_2x_ret_20d": -0.13196,
+      "etf_2x_rvol_20d": 0.82388,
+      "vol_drag_diff_20d": -0.01288,
+      "vol_drag_ratio_20d": 1.108
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 728.8609,
+        "ret_5d": 0.03142,
+        "ret_20d": 0.03847,
+        "rvol_20d": 0.12827,
+        "trend_regime": "uptrend"
+      },
+      "SYN_TECH": {
+        "close": 536.9517,
+        "ret_5d": -0.01122,
+        "ret_20d": 0.03912,
+        "rvol_20d": 0.1325,
+        "trend_regime": "uptrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_C_2024-10-01",
+    "ticker": "SYN_C",
+    "entry_date": "2024-10-01",
+    "sector": "megacap_tech",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_C2X",
+    "underlying": {
+      "as_of_date": "2024-10-01",
+      "close": 168.2493,
+      "ret_5d": -0.0273,
+      "ret_20d": 0.13205,
+      "ret_60d": 0.20513,
+      "rvol_20d": 0.23624,
+      "rvol_60d": 0.2257,
+      "sma20": 167.7651,
+      "sma50": 157.3624,
+      "sma200": 145.8115,
+      "price_vs_sma20_pct": 0.29,
+      "price_vs_sma50_pct": 6.92,
+      "price_vs_sma200_pct": 15.39,
+      "rsi14": 57.32,
+      "dd_from_60d_high_pct": -4.89,
+      "trend_regime": "uptrend",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.3,
+      "iv_90d": 0.28,
+      "iv_180d": 0.265,
+      "term_structure_slope": 0.035,
+      "skew_25d": null,
+      "median_atm_spread_pct": 2.41,
+      "iv_rank_252d": 82.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "high",
+      "n_liquid_atm_contracts": 14,
+      "underlying_price_opra": 168.2493
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_C2X",
+      "etf_2x_close": 53.3674,
+      "etf_2x_ret_20d": 0.26851,
+      "etf_2x_rvol_20d": 0.46598,
+      "vol_drag_diff_20d": 0.00441,
+      "vol_drag_ratio_20d": 1.017
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 728.8609,
+        "ret_5d": 0.03142,
+        "ret_20d": 0.03847,
+        "rvol_20d": 0.12827,
+        "trend_regime": "uptrend"
+      },
+      "SYN_TECH": {
+        "close": 536.9517,
+        "ret_5d": -0.01122,
+        "ret_20d": 0.03912,
+        "rvol_20d": 0.1325,
+        "trend_regime": "uptrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_IDX_2024-10-01",
+    "ticker": "SYN_IDX",
+    "entry_date": "2024-10-01",
+    "sector": "index",
+    "is_etf": true,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_IDX2X",
+    "underlying": {
+      "as_of_date": "2024-10-01",
+      "close": 728.8609,
+      "ret_5d": 0.03142,
+      "ret_20d": 0.03847,
+      "ret_60d": 0.14632,
+      "rvol_20d": 0.12827,
+      "rvol_60d": 0.19592,
+      "sma20": 714.8127,
+      "sma50": 693.207,
+      "sma200": 661.1829,
+      "price_vs_sma20_pct": 1.97,
+      "price_vs_sma50_pct": 5.14,
+      "price_vs_sma200_pct": 10.24,
+      "rsi14": 64.21,
+      "dd_from_60d_high_pct": -0.02,
+      "trend_regime": "uptrend",
+      "vol_regime": "low"
+    },
+    "option_surface": {
+      "iv_30d": 0.21,
+      "iv_90d": 0.19,
+      "iv_180d": 0.175,
+      "term_structure_slope": 0.035,
+      "skew_25d": 0.001,
+      "median_atm_spread_pct": 2.41,
+      "iv_rank_252d": 82.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "high",
+      "n_liquid_atm_contracts": 10,
+      "underlying_price_opra": 728.8609
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_IDX2X",
+      "etf_2x_close": 182.2882,
+      "etf_2x_ret_20d": 0.07542,
+      "etf_2x_rvol_20d": 0.26066,
+      "vol_drag_diff_20d": -0.00152,
+      "vol_drag_ratio_20d": 0.98
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 728.8609,
+        "ret_5d": 0.03142,
+        "ret_20d": 0.03847,
+        "rvol_20d": 0.12827,
+        "trend_regime": "uptrend"
+      },
+      "SYN_TECH": {
+        "close": 536.9517,
+        "ret_5d": -0.01122,
+        "ret_20d": 0.03912,
+        "rvol_20d": 0.1325,
+        "trend_regime": "uptrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_A_2025-02-03",
+    "ticker": "SYN_A",
+    "entry_date": "2025-02-03",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_A2X",
+    "underlying": {
+      "as_of_date": "2025-02-03",
+      "close": 130.3616,
+      "ret_5d": -0.015,
+      "ret_20d": -0.00977,
+      "ret_60d": 0.08961,
+      "rvol_20d": 0.26205,
+      "rvol_60d": 0.28067,
+      "sma20": 133.1496,
+      "sma50": 126.369,
+      "sma200": 123.5715,
+      "price_vs_sma20_pct": -2.09,
+      "price_vs_sma50_pct": 3.16,
+      "price_vs_sma200_pct": 5.49,
+      "rsi14": 49.29,
+      "dd_from_60d_high_pct": -6.67,
+      "trend_regime": "chop",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.5,
+      "iv_90d": 0.48,
+      "iv_180d": 0.4652,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 50.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "mid",
+      "n_liquid_atm_contracts": 24,
+      "underlying_price_opra": 130.3616
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_A2X",
+      "etf_2x_close": 40.2292,
+      "etf_2x_ret_20d": -0.02076,
+      "etf_2x_rvol_20d": 0.5285,
+      "vol_drag_diff_20d": -0.00122,
+      "vol_drag_ratio_20d": null
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 853.2911,
+        "ret_5d": -0.05315,
+        "ret_20d": -0.01121,
+        "rvol_20d": 0.17099,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 557.1142,
+        "ret_5d": -0.03985,
+        "ret_20d": -0.05302,
+        "rvol_20d": 0.1599,
+        "trend_regime": "downtrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_B_2025-02-03",
+    "ticker": "SYN_B",
+    "entry_date": "2025-02-03",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_B2X",
+    "underlying": {
+      "as_of_date": "2025-02-03",
+      "close": 123.1298,
+      "ret_5d": -0.01583,
+      "ret_20d": 0.00928,
+      "ret_60d": 0.01444,
+      "rvol_20d": 0.23114,
+      "rvol_60d": 0.29295,
+      "sma20": 123.6928,
+      "sma50": 122.9728,
+      "sma200": 120.3523,
+      "price_vs_sma20_pct": -0.46,
+      "price_vs_sma50_pct": 0.13,
+      "price_vs_sma200_pct": 2.31,
+      "rsi14": 48.85,
+      "dd_from_60d_high_pct": -7.55,
+      "trend_regime": "chop",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.36,
+      "iv_90d": 0.34,
+      "iv_180d": 0.325,
+      "term_structure_slope": 0.035,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.41,
+      "iv_rank_252d": 82.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "high",
+      "n_liquid_atm_contracts": 18,
+      "underlying_price_opra": 123.1298
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_B2X",
+      "etf_2x_close": 542.6733,
+      "etf_2x_ret_20d": 0.01235,
+      "etf_2x_rvol_20d": 0.45306,
+      "vol_drag_diff_20d": -0.00621,
+      "vol_drag_ratio_20d": null
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 853.2911,
+        "ret_5d": -0.05315,
+        "ret_20d": -0.01121,
+        "rvol_20d": 0.17099,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 557.1142,
+        "ret_5d": -0.03985,
+        "ret_20d": -0.05302,
+        "rvol_20d": 0.1599,
+        "trend_regime": "downtrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_C_2025-02-03",
+    "ticker": "SYN_C",
+    "entry_date": "2025-02-03",
+    "sector": "megacap_tech",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_C2X",
+    "underlying": {
+      "as_of_date": "2025-02-03",
+      "close": 177.0232,
+      "ret_5d": 0.03873,
+      "ret_20d": -0.01481,
+      "ret_60d": 0.03262,
+      "rvol_20d": 0.30351,
+      "rvol_60d": 0.2707,
+      "sma20": 176.2416,
+      "sma50": 179.3501,
+      "sma200": 160.2092,
+      "price_vs_sma20_pct": 0.44,
+      "price_vs_sma50_pct": -1.3,
+      "price_vs_sma200_pct": 10.5,
+      "rsi14": 51.17,
+      "dd_from_60d_high_pct": -6.26,
+      "trend_regime": "chop",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.43,
+      "iv_90d": 0.41,
+      "iv_180d": 0.3952,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.39,
+      "iv_rank_252d": 20.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "low",
+      "n_liquid_atm_contracts": 20,
+      "underlying_price_opra": 177.0232
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_C2X",
+      "etf_2x_close": 56.6843,
+      "etf_2x_ret_20d": -0.04425,
+      "etf_2x_rvol_20d": 0.60895,
+      "vol_drag_diff_20d": -0.01463,
+      "vol_drag_ratio_20d": 1.494
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 853.2911,
+        "ret_5d": -0.05315,
+        "ret_20d": -0.01121,
+        "rvol_20d": 0.17099,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 557.1142,
+        "ret_5d": -0.03985,
+        "ret_20d": -0.05302,
+        "rvol_20d": 0.1599,
+        "trend_regime": "downtrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_IDX_2025-02-03",
+    "ticker": "SYN_IDX",
+    "entry_date": "2025-02-03",
+    "sector": "index",
+    "is_etf": true,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_IDX2X",
+    "underlying": {
+      "as_of_date": "2025-02-03",
+      "close": 853.2911,
+      "ret_5d": -0.05315,
+      "ret_20d": -0.01121,
+      "ret_60d": 0.08642,
+      "rvol_20d": 0.17099,
+      "rvol_60d": 0.15365,
+      "sma20": 882.9728,
+      "sma50": 858.7991,
+      "sma200": 738.3357,
+      "price_vs_sma20_pct": -3.36,
+      "price_vs_sma50_pct": -0.64,
+      "price_vs_sma200_pct": 15.57,
+      "rsi14": 39.85,
+      "dd_from_60d_high_pct": -6.7,
+      "trend_regime": "chop",
+      "vol_regime": "low"
+    },
+    "option_surface": {
+      "iv_30d": 0.24,
+      "iv_90d": 0.22,
+      "iv_180d": 0.205,
+      "term_structure_slope": 0.035,
+      "skew_25d": null,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 20.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "low",
+      "n_liquid_atm_contracts": 10,
+      "underlying_price_opra": 853.2911
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_IDX2X",
+      "etf_2x_close": 247.1975,
+      "etf_2x_ret_20d": -0.02666,
+      "etf_2x_rvol_20d": 0.34102,
+      "vol_drag_diff_20d": -0.00424,
+      "vol_drag_ratio_20d": 1.189
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 853.2911,
+        "ret_5d": -0.05315,
+        "ret_20d": -0.01121,
+        "rvol_20d": 0.17099,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 557.1142,
+        "ret_5d": -0.03985,
+        "ret_20d": -0.05302,
+        "rvol_20d": 0.1599,
+        "trend_regime": "downtrend"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_A_2025-05-01",
+    "ticker": "SYN_A",
+    "entry_date": "2025-05-01",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_A2X",
+    "underlying": {
+      "as_of_date": "2025-05-01",
+      "close": 119.7863,
+      "ret_5d": -0.01255,
+      "ret_20d": -0.12196,
+      "ret_60d": -0.10511,
+      "rvol_20d": 0.2546,
+      "rvol_60d": 0.27115,
+      "sma20": 131.2899,
+      "sma50": 140.9104,
+      "sma200": 127.6201,
+      "price_vs_sma20_pct": -8.76,
+      "price_vs_sma50_pct": -14.99,
+      "price_vs_sma200_pct": -6.14,
+      "rsi14": 24.43,
+      "dd_from_60d_high_pct": -24.24,
+      "trend_regime": "downtrend",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.38,
+      "iv_90d": 0.36,
+      "iv_180d": 0.345,
+      "term_structure_slope": 0.035,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.39,
+      "iv_rank_252d": 82.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "high",
+      "n_liquid_atm_contracts": 20,
+      "underlying_price_opra": 119.7863
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_A2X",
+      "etf_2x_close": 32.8049,
+      "etf_2x_ret_20d": -0.24112,
+      "etf_2x_rvol_20d": 0.5162,
+      "vol_drag_diff_20d": 0.0028,
+      "vol_drag_ratio_20d": 0.989
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 836.7334,
+        "ret_5d": 0.04986,
+        "ret_20d": -0.02246,
+        "rvol_20d": 0.25397,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 460.4678,
+        "ret_5d": -0.01882,
+        "ret_20d": -0.02434,
+        "rvol_20d": 0.19195,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_B_2025-05-01",
+    "ticker": "SYN_B",
+    "entry_date": "2025-05-01",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_B2X",
+    "underlying": {
+      "as_of_date": "2025-05-01",
+      "close": 127.5879,
+      "ret_5d": 0.00464,
+      "ret_20d": -0.01827,
+      "ret_60d": 0.00898,
+      "rvol_20d": 0.26673,
+      "rvol_60d": 0.2534,
+      "sma20": 124.5769,
+      "sma50": 127.5089,
+      "sma200": 124.0195,
+      "price_vs_sma20_pct": 2.42,
+      "price_vs_sma50_pct": 0.06,
+      "price_vs_sma200_pct": 2.88,
+      "rsi14": 53.65,
+      "dd_from_60d_high_pct": -6.96,
+      "trend_regime": "chop",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.44,
+      "iv_90d": 0.42,
+      "iv_180d": 0.4052,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.39,
+      "iv_rank_252d": 20.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "low",
+      "n_liquid_atm_contracts": 20,
+      "underlying_price_opra": 127.5879
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_B2X",
+      "etf_2x_close": 574.4712,
+      "etf_2x_ret_20d": -0.03892,
+      "etf_2x_rvol_20d": 0.54264,
+      "vol_drag_diff_20d": -0.00238,
+      "vol_drag_ratio_20d": 1.065
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 836.7334,
+        "ret_5d": 0.04986,
+        "ret_20d": -0.02246,
+        "rvol_20d": 0.25397,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 460.4678,
+        "ret_5d": -0.01882,
+        "ret_20d": -0.02434,
+        "rvol_20d": 0.19195,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_C_2025-05-01",
+    "ticker": "SYN_C",
+    "entry_date": "2025-05-01",
+    "sector": "megacap_tech",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_C2X",
+    "underlying": {
+      "as_of_date": "2025-05-01",
+      "close": 204.3992,
+      "ret_5d": -0.07452,
+      "ret_20d": -0.0007,
+      "ret_60d": 0.1351,
+      "rvol_20d": 0.39125,
+      "rvol_60d": 0.37422,
+      "sma20": 212.3097,
+      "sma50": 204.4727,
+      "sma200": 179.4981,
+      "price_vs_sma20_pct": -3.73,
+      "price_vs_sma50_pct": -0.04,
+      "price_vs_sma200_pct": 13.87,
+      "rsi14": 46.47,
+      "dd_from_60d_high_pct": -9.94,
+      "trend_regime": "chop",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.38,
+      "iv_90d": 0.36,
+      "iv_180d": 0.345,
+      "term_structure_slope": 0.035,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 50.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "mid",
+      "n_liquid_atm_contracts": 20,
+      "underlying_price_opra": 204.3992
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_C2X",
+      "etf_2x_close": 73.1752,
+      "etf_2x_ret_20d": -0.01542,
+      "etf_2x_rvol_20d": 0.78989,
+      "vol_drag_diff_20d": -0.01402,
+      "vol_drag_ratio_20d": null
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 836.7334,
+        "ret_5d": 0.04986,
+        "ret_20d": -0.02246,
+        "rvol_20d": 0.25397,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 460.4678,
+        "ret_5d": -0.01882,
+        "ret_20d": -0.02434,
+        "rvol_20d": 0.19195,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_IDX_2025-05-01",
+    "ticker": "SYN_IDX",
+    "entry_date": "2025-05-01",
+    "sector": "index",
+    "is_etf": true,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_IDX2X",
+    "underlying": {
+      "as_of_date": "2025-05-01",
+      "close": 836.7334,
+      "ret_5d": 0.04986,
+      "ret_20d": -0.02246,
+      "ret_60d": -0.01834,
+      "rvol_20d": 0.25397,
+      "rvol_60d": 0.23069,
+      "sma20": 846.0655,
+      "sma50": 859.7097,
+      "sma200": 803.1956,
+      "price_vs_sma20_pct": -1.1,
+      "price_vs_sma50_pct": -2.67,
+      "price_vs_sma200_pct": 4.18,
+      "rsi14": 47.73,
+      "dd_from_60d_high_pct": -9.93,
+      "trend_regime": "chop",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.3,
+      "iv_90d": 0.28,
+      "iv_180d": 0.265,
+      "term_structure_slope": 0.035,
+      "skew_25d": null,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 50.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "mid",
+      "n_liquid_atm_contracts": 14,
+      "underlying_price_opra": 836.7334
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_IDX2X",
+      "etf_2x_close": 233.4705,
+      "etf_2x_ret_20d": -0.05061,
+      "etf_2x_rvol_20d": 0.51341,
+      "vol_drag_diff_20d": -0.00569,
+      "vol_drag_ratio_20d": 1.127
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 836.7334,
+        "ret_5d": 0.04986,
+        "ret_20d": -0.02246,
+        "rvol_20d": 0.25397,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 460.4678,
+        "ret_5d": -0.01882,
+        "ret_20d": -0.02434,
+        "rvol_20d": 0.19195,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_A_2025-07-07",
+    "ticker": "SYN_A",
+    "entry_date": "2025-07-07",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_A2X",
+    "underlying": {
+      "as_of_date": "2025-07-07",
+      "close": 102.8005,
+      "ret_5d": 0.05427,
+      "ret_20d": 0.07557,
+      "ret_60d": -0.25107,
+      "rvol_20d": 0.24308,
+      "rvol_60d": 0.272,
+      "sma20": 98.7247,
+      "sma50": 104.4738,
+      "sma200": 124.5196,
+      "price_vs_sma20_pct": 4.13,
+      "price_vs_sma50_pct": -1.6,
+      "price_vs_sma200_pct": -17.44,
+      "rsi14": 55.73,
+      "dd_from_60d_high_pct": -26.87,
+      "trend_regime": "chop",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.54,
+      "iv_90d": 0.52,
+      "iv_180d": 0.5052,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 20.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "low",
+      "n_liquid_atm_contracts": 24,
+      "underlying_price_opra": 102.8005
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_A2X",
+      "etf_2x_close": 23.5063,
+      "etf_2x_ret_20d": 0.14125,
+      "etf_2x_rvol_20d": 0.48885,
+      "vol_drag_diff_20d": -0.00989,
+      "vol_drag_ratio_20d": 0.935
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 917.4534,
+        "ret_5d": 0.0362,
+        "ret_20d": 0.02542,
+        "rvol_20d": 0.20426,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 516.3715,
+        "ret_5d": 0.01884,
+        "ret_20d": 0.02808,
+        "rvol_20d": 0.15576,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_B_2025-07-07",
+    "ticker": "SYN_B",
+    "entry_date": "2025-07-07",
+    "sector": "semis",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_B2X",
+    "underlying": {
+      "as_of_date": "2025-07-07",
+      "close": 137.1704,
+      "ret_5d": 0.08707,
+      "ret_20d": 0.19276,
+      "ret_60d": 0.11075,
+      "rvol_20d": 0.38862,
+      "rvol_60d": 0.31627,
+      "sma20": 125.3659,
+      "sma50": 126.7457,
+      "sma200": 125.666,
+      "price_vs_sma20_pct": 9.42,
+      "price_vs_sma50_pct": 8.22,
+      "price_vs_sma200_pct": 9.15,
+      "rsi14": 66.23,
+      "dd_from_60d_high_pct": -0.98,
+      "trend_regime": "uptrend",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.5,
+      "iv_90d": 0.48,
+      "iv_180d": 0.4652,
+      "term_structure_slope": 0.0348,
+      "skew_25d": 0.0018,
+      "median_atm_spread_pct": 2.41,
+      "iv_rank_252d": 50.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "mid",
+      "n_liquid_atm_contracts": 24,
+      "underlying_price_opra": 137.1704
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_B2X",
+      "etf_2x_close": 646.1006,
+      "etf_2x_ret_20d": 0.39864,
+      "etf_2x_rvol_20d": 0.76851,
+      "vol_drag_diff_20d": 0.01312,
+      "vol_drag_ratio_20d": 1.034
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 917.4534,
+        "ret_5d": 0.0362,
+        "ret_20d": 0.02542,
+        "rvol_20d": 0.20426,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 516.3715,
+        "ret_5d": 0.01884,
+        "ret_20d": 0.02808,
+        "rvol_20d": 0.15576,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_C_2025-07-07",
+    "ticker": "SYN_C",
+    "entry_date": "2025-07-07",
+    "sector": "megacap_tech",
+    "is_etf": false,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_C2X",
+    "underlying": {
+      "as_of_date": "2025-07-07",
+      "close": 266.6181,
+      "ret_5d": 0.01517,
+      "ret_20d": 0.23465,
+      "ret_60d": 0.27234,
+      "rvol_20d": 0.29768,
+      "rvol_60d": 0.33025,
+      "sma20": 237.4194,
+      "sma50": 214.2815,
+      "sma200": 193.0772,
+      "price_vs_sma20_pct": 12.3,
+      "price_vs_sma50_pct": 24.42,
+      "price_vs_sma200_pct": 38.09,
+      "rsi14": 81.24,
+      "dd_from_60d_high_pct": -1.63,
+      "trend_regime": "uptrend",
+      "vol_regime": "mid"
+    },
+    "option_surface": {
+      "iv_30d": 0.28,
+      "iv_90d": 0.26,
+      "iv_180d": 0.245,
+      "term_structure_slope": 0.035,
+      "skew_25d": null,
+      "median_atm_spread_pct": 2.4,
+      "iv_rank_252d": 82.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "high",
+      "n_liquid_atm_contracts": 12,
+      "underlying_price_opra": 266.6181
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_C2X",
+      "etf_2x_close": 121.2475,
+      "etf_2x_ret_20d": 0.49565,
+      "etf_2x_rvol_20d": 0.58142,
+      "vol_drag_diff_20d": 0.02635,
+      "vol_drag_ratio_20d": 1.056
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 917.4534,
+        "ret_5d": 0.0362,
+        "ret_20d": 0.02542,
+        "rvol_20d": 0.20426,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 516.3715,
+        "ret_5d": 0.01884,
+        "ret_20d": 0.02808,
+        "rvol_20d": 0.15576,
+        "trend_regime": "chop"
+      }
+    }
+  },
+  {
+    "setup_id": "SYN_IDX_2025-07-07",
+    "ticker": "SYN_IDX",
+    "entry_date": "2025-07-07",
+    "sector": "index",
+    "is_etf": true,
+    "horizon_days_default": 21,
+    "has_etf_2x": true,
+    "etf_2x_symbol": "SYN_IDX2X",
+    "underlying": {
+      "as_of_date": "2025-07-07",
+      "close": 917.4534,
+      "ret_5d": 0.0362,
+      "ret_20d": 0.02542,
+      "ret_60d": 0.0405,
+      "rvol_20d": 0.20426,
+      "rvol_60d": 0.21403,
+      "sma20": 885.8999,
+      "sma50": 875.0308,
+      "sma200": 846.4496,
+      "price_vs_sma20_pct": 3.56,
+      "price_vs_sma50_pct": 4.85,
+      "price_vs_sma200_pct": 8.39,
+      "rsi14": 63.75,
+      "dd_from_60d_high_pct": -0.28,
+      "trend_regime": "chop",
+      "vol_regime": "low"
+    },
+    "option_surface": {
+      "iv_30d": 0.19,
+      "iv_90d": 0.17,
+      "iv_180d": 0.155,
+      "term_structure_slope": 0.035,
+      "skew_25d": 0.001,
+      "median_atm_spread_pct": 2.41,
+      "iv_rank_252d": 82.0,
+      "iv_rank_samples": 60,
+      "iv_rank_tercile": "high",
+      "n_liquid_atm_contracts": 10,
+      "underlying_price_opra": 917.4534
+    },
+    "etf_2x_context": {
+      "has_etf_2x": true,
+      "etf_2x_symbol": "SYN_IDX2X",
+      "etf_2x_close": 278.8022,
+      "etf_2x_ret_20d": 0.05309,
+      "etf_2x_rvol_20d": 0.40512,
+      "vol_drag_diff_20d": 0.00225,
+      "vol_drag_ratio_20d": 1.044
+    },
+    "broad_tape": {
+      "SYN_IDX": {
+        "close": 917.4534,
+        "ret_5d": 0.0362,
+        "ret_20d": 0.02542,
+        "rvol_20d": 0.20426,
+        "trend_regime": "chop"
+      },
+      "SYN_TECH": {
+        "close": 516.3715,
+        "ret_5d": 0.01884,
+        "ret_20d": 0.02808,
+        "rvol_20d": 0.15576,
+        "trend_regime": "chop"
+      }
+    }
+  }
+]

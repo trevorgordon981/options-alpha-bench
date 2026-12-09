@@ -25,7 +25,7 @@ class TestStopPolicyOP01(unittest.TestCase):
         self.addCleanup(self.tmpdir.cleanup)
         px_dir = os.path.join(self.tmpdir.name, "px")
         data.load_fixture_into_cache(FIXTURE_PATH, px_dir)
-        self.env_patcher = mock.patch.dict(os.environ, {"BYRON_CACHE": px_dir})
+        self.env_patcher = mock.patch.dict(os.environ, {"OPTIONS_ALPHA_CACHE": px_dir})
         self.env_patcher.start()
         self.addCleanup(self.env_patcher.stop)
 
@@ -109,7 +109,7 @@ class TestStrictSchemaAndDurableReplayOP02(unittest.TestCase):
         self.addCleanup(self.tmpdir.cleanup)
         px_dir = os.path.join(self.tmpdir.name, "px")
         data.load_fixture_into_cache(FIXTURE_PATH, px_dir)
-        self.env_patcher = mock.patch.dict(os.environ, {"BYRON_CACHE": px_dir})
+        self.env_patcher = mock.patch.dict(os.environ, {"OPTIONS_ALPHA_CACHE": px_dir})
         self.env_patcher.start()
         self.addCleanup(self.env_patcher.stop)
 

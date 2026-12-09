@@ -75,7 +75,7 @@ class TestDataAcquisitionOP06(unittest.TestCase):
     def setUp(self):
         self.tmpdir = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmpdir.cleanup)
-        self.env_patcher = mock.patch.dict(os.environ, {"BYRON_CACHE": self.tmpdir.name})
+        self.env_patcher = mock.patch.dict(os.environ, {"OPTIONS_ALPHA_CACHE": self.tmpdir.name})
         self.env_patcher.start()
         self.addCleanup(self.env_patcher.stop)
 
@@ -218,7 +218,7 @@ class TestCacheProvenanceAndCompareOP08(unittest.TestCase):
         os.makedirs(px_dir, exist_ok=True)
         os.makedirs(out_dir, exist_ok=True)
 
-        with mock.patch.dict(os.environ, {"BYRON_CACHE": px_dir}):
+        with mock.patch.dict(os.environ, {"OPTIONS_ALPHA_CACHE": px_dir}):
             empty_digest = bench._data_digest(px_dir)
             # Empty cache SHA-256 prefix
             self.assertEqual(empty_digest, "e3b0c44298fc1c14")
@@ -346,7 +346,7 @@ class TestCacheProvenanceAndCompareOP08(unittest.TestCase):
         with open(nvda_path, "w", encoding="utf-8") as f:
             json.dump(_make_series(100.0, 125.0), f, sort_keys=True)
 
-        with mock.patch.dict(os.environ, {"BYRON_CACHE": px_dir}):
+        with mock.patch.dict(os.environ, {"OPTIONS_ALPHA_CACHE": px_dir}):
             digest_100 = data.cache_manifest_digest(px_dir)
             prompts_seen = []
             mutated = {"done": False}
@@ -456,7 +456,7 @@ class TestCacheProvenanceAndCompareOP08(unittest.TestCase):
             with open(os.path.join(px_dir, f"{tk}.json"), "w", encoding="utf-8") as f:
                 json.dump(_make_series(100.0, 110.0), f, sort_keys=True)
 
-        with mock.patch.dict(os.environ, {"BYRON_CACHE": px_dir}):
+        with mock.patch.dict(os.environ, {"OPTIONS_ALPHA_CACHE": px_dir}):
             digest_100 = data.cache_manifest_digest(px_dir)
             prompts_seen = []
 
@@ -554,7 +554,7 @@ class TestCacheProvenanceAndCompareOP08(unittest.TestCase):
                 "conviction": "high",
             })
 
-        with mock.patch.dict(os.environ, {"BYRON_CACHE": px_dir}):
+        with mock.patch.dict(os.environ, {"OPTIONS_ALPHA_CACHE": px_dir}):
             fake_yf = mock.MagicMock()
             fake_yf.download.side_effect = AssertionError("unexpected price fetch")
             with mock.patch("sys.stdout", new=io.StringIO()), \

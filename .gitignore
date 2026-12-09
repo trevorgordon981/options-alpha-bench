@@ -1,15 +1,26 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
 .pxcache/
 .pxcache
-# generated outputs / caches — regenerated on run, not shipped
+# local OPRA archives, generated feeds, and live evaluation runs — never commit
+data/opra_archive/
+v2_real/data/
+v2_real/runs/
+runs/
 *_rows.json
+*_rows.jsonl
 *_summary.json
+*_run_meta.json
 *_equity.json
 *_metrics.json
 *_trace.json
 *_state.pkl
 scorecard_*.json
 *.log
-# personal / training data — never publish
+*.bak-*
 batch_*.jsonl

@@ -30,7 +30,7 @@ CLUSTER = {
     "AAPL": "megacap", "MSFT": "megacap", "GOOGL": "megacap", "META": "megacap",
     "AMZN": "megacap", "NFLX": "megacap", "CRM": "megacap",
     "SPY": "index", "QQQ": "index",
-    "TSLA": "highbeta", "COIN": "highbeta",
+    "ORCL": "highbeta", "COIN": "highbeta",
 }
 
 import os as _os

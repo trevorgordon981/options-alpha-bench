@@ -1,176 +1,145 @@
-# Byron Bench (`options-alpha-bench`)
+# `options-alpha-bench` (v2.1)
 
-A **synthetic Black-Scholes options simulation and model-evaluation harness** for
-scoring OpenAI-compatible LLMs on structured options trade construction and
-periodic portfolio decisions over daily underlying close series.
+A **multi-vehicle equity, 2x ETF, and real-OPRA options evaluation harness** with an anti-gaming quantitative scorecard, honest statistical baselines, and paired model comparator for evaluating OpenAI-compatible LLMs on structured trade construction and vehicle selection.
 
-> **Important scope note:** Every option price and P&L figure produced by this
-> repository is a **synthetic daily-close Black-Scholes simulation**, not
-> executable historical option-chain P&L. Results are suitable for controlled,
-> counterfactual model comparisons and sensitivity studies — never as proof of
-> live tradable alpha or a pure single-Greek causal effect.
+> **Vanilla default prompt:** The built-in system prompt in `v2_real/bench_v2.py` is **intentionally vanilla**. It defines only the 7-vehicle action space, simulator execution rules, and strict JSON output contract. Pass `--system-prompt-file <path>` (or inline `--system-prompt "..."`) to evaluate your own trading rules, risk constraints, or persona.
+
+## What's in v2.1
+
+- **7-Vehicle Multi-Asset Action Space (`v2_real/simulator.py`, `v2_real/bench_v2.py`):**
+  `pass` (cash), `stock_1x` (long/short shares), `etf_2x` (paired 2x bull ETFs with inception-date & ticker-reuse guards), `long_call`, `long_put`, `call_debit_spread`, and `put_debit_spread`.
+- **Real OPRA Bid/Ask Execution & Split-Safe Point-in-Time Loader (`v2_real/opra_loader.py`):**
+  Strictly point-in-time (`date <= as_of_date`) stock/OPRA feature extraction, T+1 post-decision fills, real bid/ask spread + per-contract commission friction (`$0.65/contract` per leg), corporate split adjustment across forward option and equity walks, unrecorded-split fail-closed detection, 30% maximum long-debit stop clamp, 3-DTE time stop, and peak-gain trailing stop.
+- **Anti-Gaming Quantitative Scorecard & Paired Comparator (`v2_real/scorer_v21.py`, `v2_real/baselines_v21.py`):**
+  - Equal-weight date-grouped realized portfolio equity curve (`PASS = 0%` cash allocation), Sortino, Calmar, max drawdown, and walk-forward stability.
+  - Honest baselines with circular moving-date-block bootstrap 95% CIs and cluster sign-flip permutation p-values: **Direction-Matched Pure Vehicle Alpha**, **Same-Setup `stock_1x`**, **Always `stock_1x` / `long_call` / `call_debit_spread`**, **Matched-PASS-Rate Random Null** (exact constrained selectivity test), and **Hindsight Best-Vehicle Oracle Ceiling**.
+  - Un-saturable `Alpha_Composite_Score` (`0–100`, strictly `None` when any hard-veto integrity, coverage, anti-gaming, or risk gate fails).
+  - Tamper-resistant provenance binding (`rows_sha256`, `setups_sha256`, `counterfactuals_sha256`, `system_prompt_sha256`, per-row model attribution & `finish_reason` verification).
+- **100% Offline Synthetic Fixture (`fixtures/v21_synthetic/`):**
+  Self-contained anonymized synthetic OPRA-format archive (`SYN_IDX`, `SYN_A`, `SYN_B`, `SYN_C` + paired 2x ETFs and synthetic splits), 24 pre-generated setups, counterfactuals, and manifest for zero-dependency offline demos and CI tests.
+- **Backwards-Compatible v0.1.0 Synthetic Harness (`bench.py`, `book.py`, `run_model_alpha.py`):**
+  Preserves the v0.1.0 Black-Scholes `construction_alpha` / `book_backtest` tracks and `python bench.py demo`.
 
 ## Prerequisites
 
-- **Python >= 3.11** (required for modern typing and stdlib behavior; stock macOS Python 3.9 is unsupported).
-- Offline tests and `bench.py demo` require **no external packages, network access, or API keys**.
-- Live market-data fetching (`run_ab.py` / uncached `bench.py run`) additionally requires `yfinance` (`pip install -r requirements.txt`).
+- **Python >= 3.11** (stdlib-only runtime for both v2.1 and v0.1.0 offline workflows).
+- `pytest` for running the test suite (`pip install pytest` or `pip install -e ".[dev]"`).
+- Optional `yfinance` only for live uncached v0.1.0 fetches (`pip install -r requirements.txt`).
 
-## Reproducible offline demo (no network, no API keys)
+## Reproducible Offline Quickstart (No Network, No API Keys, No Licensed Data)
 
-Create an isolated Python 3.11+ virtual environment and run the deterministic synthetic demonstration on the pinned fixture (`fixtures/sample_prices.json`) to verify the paired DTE A/B simulation, Greeks and strike-drift decomposition, valid mock-book scoring, and invalid-run gating:
+Run the deterministic v2.1 multi-vehicle evaluator and anti-gaming scorecard end-to-end against the bundled 100% synthetic offline fixture (`fixtures/v21_synthetic/`):
 
 ```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
+python -m v2_real.bench_v2 \
+  --mechanical regime_adaptive \
+  --setups fixtures/v21_synthetic/setups_v2_real.json \
+  --archive-root fixtures/v21_synthetic/opra_archive \
+  --out /tmp/oab_v21_demo \
+  --force-overwrite
+
+python -m v2_real.scorer_v21 /tmp/oab_v21_demo_rows.jsonl --n-boot 100
+```
+
+This runs completely offline in under a second, simulates all 24 synthetic setups (including 10:1 and 20:1 split crossings, 2x ETF inception gating, and option bid/ask friction), verifies row-by-row counterfactual integrity, and prints the Markdown v2.1 scorecard.
+
+> **Note on synthetic vs. real OPRA evidence:** Runs evaluated on `fixtures/v21_synthetic/` (or any custom feed) are automatically tagged `real_opra_evidence: false` and `promotion_eligible: false` so synthetic demos can never be conflated with full-universe real-OPRA evaluation runs.
+
+## Evaluating Your Own LLM (and Custom System Prompt)
+
+Point `v2_real.bench_v2` at any OpenAI-compatible `/v1/chat/completions` endpoint (local server or hosted provider).
+
+**Customizing the system prompt:** Default system prompt is intentionally vanilla; pass `--system-prompt-file` (or `--system-prompt`) to evaluate your own trading rules, risk constraints, or persona. The SHA-256 of the active system prompt is bound into `*_run_meta.json` and every JSONL row so cross-prompt comparisons are flagged automatically.
+
+```bash
+# 1. Evaluate with the vanilla default prompt against a local OpenAI-compatible server
+python -m v2_real.bench_v2 \
+  --endpoint http://127.0.0.1:8000 \
+  --model your-model-id \
+  --setups fixtures/v21_synthetic/setups_v2_real.json \
+  --archive-root fixtures/v21_synthetic/opra_archive \
+  --out runs/my_model_vanilla
+
+# 2. Evaluate with your own strategy / risk / persona prompt file
+python -m v2_real.bench_v2 \
+  --endpoint http://127.0.0.1:8000 \
+  --model your-model-id \
+  --system-prompt-file /path/to/my_trading_prompt.txt \
+  --setups v2_real/data/v21_pit/setups_v2_real.json \
+  --archive-root /path/to/opra_archive \
+  --out runs/my_model_custom
+
+# 3. Score a single run (JSON + Markdown report)
+python -m v2_real.scorer_v21 runs/my_model_custom_rows.jsonl \
+  --out-json runs/my_model_custom_scorecard.json \
+  --out-md runs/my_model_custom_scorecard.md
+
+# 4. Paired Release-Gate comparison (baseline vs. candidate)
+python -m v2_real.scorer_v21 \
+  --compare runs/baseline_rows.jsonl runs/candidate_rows.jsonl \
+  --out-json runs/comparison.json \
+  --out-md runs/comparison.md
+```
+
+## Bring Your Own OPRA Archive (Real Market Data)
+
+Licensed historical OPRA data is **not** distributed in this repository. To generate a real-market point-in-time evaluation dataset from your own ThetaData-format OPRA archive, configure the archive location via `--archive-root` or the `OPTIONS_ALPHA_ARCHIVE_ROOT` environment variable (defaults to `./data/opra_archive`):
+
+```bash
+export OPTIONS_ALPHA_ARCHIVE_ROOT=/path/to/opra_archive
+python -m v2_real.gen_setups --out-dir v2_real/data/v21_pit --workers 8
+```
+
+Expected archive layout under `$OPTIONS_ALPHA_ARCHIVE_ROOT`:
+
+```text
+<archive_root>/
+  stock_eod/{SYMBOL}/{YYYY}.csv.gz                     # Raw unadjusted daily OHLCV + bid/ask
+  option_greeks_eod/{SYMBOL}/{YYYY}/{YYYYMMDD}.csv.gz  # Raw unadjusted OPRA EOD quotes & Greeks
+  option_oi/{SYMBOL}/{YYYY}/{YYYYMMDD}.csv.gz          # Daily OPRA open interest
+  corporate_actions/splits_dividends.json              # Corporate splits & dividends metadata
+```
+
+Optional symbol exclusions can be configured at runtime without editing code via:
+- `OPTIONS_ALPHA_BLOCKLIST` (comma-separated exact symbols, e.g. `SYM1,SYM2`)
+- `OPTIONS_ALPHA_BLOCKLIST_PREFIXES` (comma-separated prefixes)
+
+## Running Tests
+
+```bash
+python -m compileall -q .
+pytest -v
+```
+
+All **145 tests** run 100% offline with zero external data, network access, or API keys (covering both the v2.1 real-OPRA simulator, anti-gaming scorer, provenance/resume hardening, and public-release CLI contracts, plus all 48 backwards-compatible v0.1.0 synthetic harness tests).
+
+## Backwards-Compatible v0.1.0 Synthetic Harness
+
+The original v0.1.0 daily-close Black-Scholes simulation harness remains available and tested:
+
+```bash
 python bench.py demo
 ```
 
-The demo prints the SHA-256 hash of the pinned fixture, setup denominator,
-pricing decomposition, and both a qualifying (`verdict: "VALID"`) and an
-all-failed (`verdict: "INVALID"`, `alpha_vs_spy_cagr_pct: null`) book readout.
+See [CHANGELOG.md](CHANGELOG.md) for the v0.1.0 and v2.1.0 release notes.
 
-## Measured Results
+## Repository Layout
 
-Verified locally in an isolated `Python 3.11.14` virtual environment (stdlib only, no network or API keys):
+- `v2_real/`: v2.1 real-OPRA + 2x ETF evaluation package:
+  - `universe.py`: 48-ticker liquid OPRA universe, 20 paired 2x ETFs, archive/blocklist config
+  - `opra_loader.py`: point-in-time stock & OPRA chain reader with split adjustment
+  - `simulator.py`: 7-vehicle execution & forward-walk simulator with real bid/ask & commissions
+  - `gen_setups.py`: deterministic PIT setup generator & counterfactual sweep builder
+  - `bench_v2.py`: resumable concurrent LLM / mechanical runner with vanilla default prompt
+  - `baselines_v21.py`: realized portfolio metrics, honest baselines & date-block bootstrap
+  - `scorer_v21.py`: anti-gaming scorecard (`Alpha_Composite_Score`), gates & paired comparator
+  - `stats_v2.py`: dual-axis wild-cluster / moving-block CIs, MDE, and permutation tests
+- `fixtures/v21_synthetic/`: 100% synthetic anonymized offline OPRA fixture & setups
+- `fixtures/sample_prices.json`: pinned synthetic daily closes for v0.1.0 `bench.py demo`
+- `bench.py`, `book.py`, `run_model_alpha.py`, `engine.py`, `pricing.py`, `data.py`, `schema.py`, `llm_client.py`: v0.1.0 synthetic Black-Scholes harness
+- `tests/`: full offline `pytest` suite (145 tests)
 
-| Check / Command | Outcome | Wall Time |
-|---|---|---|
-| `python -m compileall -q .` | Passed | `0.072s` |
-| `python -m unittest discover -s tests -p "test_*.py" -v` | **48 / 48 tests passed** (`0.159s` unittest) | `0.229s` |
-| `python bench.py demo` | Passed (deterministic fixture `4131da77...2ea5e`) | `0.113s` |
+## Repository & License
 
-Key verified outputs from `python bench.py demo` on `fixtures/sample_prices.json` (`n_setups = 22`, synthetic constant-IV Black-Scholes daily-close simulation):
-
-- **Paired DTE A/B (`35 DTE` vs `8x` rule):**
-  - `doctrine_35dte`: mean `-8.75%`, median `-36.28%`, win rate `13.6%` (`18` stop / `4` horizon exits)
-  - `eightx_rule`: mean `-3.11%`, median `-9.86%`, win rate `27.3%` (`19` horizon / `3` stop exits)
-  - Paired delta (`8x - 35 DTE`): mean `+5.63%`, median `+16.59%`, `8x` better on `86.4%` of setups
-  - Pricing decomposition: median `|strike drift|` `3.57%` of spot, median entry cost ratio `2.278x`, median entry gamma `0.034891` (`35 DTE`) vs `0.015926` (`8x`), median daily theta `-0.0469` (`35 DTE`) vs `-0.014` (`8x`)
-- **Mock Book — valid run (`book_valid_mock`):** `verdict: "VALID"`, coverage `100.0%` over `184` days (`every_14_days`), CAGR `-21.4%`, Sharpe `0.29`, max drawdown `69.2%`, cash CAGR `0.0%`, SPY buy-and-hold CAGR `-18.5%`, alpha vs SPY `-2.9%`.
-- **Mock Book — all-failed run (`book_all_failed_mock`):** `verdict: "INVALID"` (`zero_valid_decisions (0/14)`), coverage `0.0%`, `14` transport errors, `alpha_vs_spy_cagr_pct: null`.
-
-## The three tracks
-
-| Track | What it evaluates | Module |
-|---|---|---|
-| **construction_alpha** | Mechanical momentum setups; model emits one strict JSON defined-risk trade per setup; scored under **common fixed stop (`-30%`) and time-stop (`3 DTE`) rules** against a paired 35-DTE baseline (optional `--allow-model-stop` labels policy variation explicitly). | `run_model_alpha.py` |
-| **book_backtest** | Model manages a simulated `$100k` options book over a date window at a configured cadence (`--step`, `--mark-frequency step|daily`) with continuous daily-close `-30%` stop and `3-DTE` time-stop; reports coverage, deliberate abstentions, error breakdown, cash & SPY comparators, CAGR, Sharpe, and drawdown. | `book.py` |
-| **doctrine** *(optional)* | Attach an external rubric percentage via `--doctrine <pct>`. | external |
-
-## Running against a local or hosted model
-
-```bash
-# Local OpenAI-compatible server (normalized to /v1/chat/completions):
-python bench.py run --name local_run --model <model-id> --base http://127.0.0.1:8000
-
-# Hosted OpenRouter endpoint (normalized to /api/v1/chat/completions; auth verified on official HTTPS origin):
-export OPENROUTER_API_KEY="your-key"
-python bench.py run --name hosted_run --model <provider/model> --base https://openrouter.ai/api/v1
-
-# Compare scorecards side by side (explicitly surfaces missing or incomparable cards):
-python bench.py compare local_run hosted_run
-
-# Paired synthetic DTE A/B counterfactual study (requires yfinance cache or live fetch):
-python run_ab.py none
-```
-
-### Endpoint & authentication behavior (`llm_client.py`)
-
-Both `run_model_alpha.py` and `book.py` share `llm_client.py`:
-- Endpoints ending in `/v1` (such as `https://openrouter.ai/api/v1`) normalize to
-  `.../v1/chat/completions` rather than duplicating `/v1/v1/`.
-- `OPENROUTER_API_KEY` is attached automatically **only** for verified `https://openrouter.ai`
-  / `https://api.openrouter.ai` origins (`OPENAI_API_KEY` only for `https://api.openai.com`),
-  never via URL substring matching or over plain HTTP.
-
-## Evaluation integrity guarantees
-
-- **Coverage-gated validity & semantic action checks:** Runs with zero valid decisions
-  or coverage below `--min-coverage` (default `80%`) are flagged `verdict: "INVALID"`
-  (`qualifying: false`), and performance/alpha fields (`cagr_pct`, `sharpe`,
-  `alpha_vs_spy_cagr_pct`, `alpha_vs_doctrine_pct`) are suppressed to `null`.
-  Deliberate cash abstentions (`{"close": [], "open": []}`) are tracked separately from
-  transport, parse, schema, and semantically invalid/impossible action failures (such as
-  closing unknown/non-open position IDs or opening tickers outside the basket).
-- **Strict typed schema & durable replay (`schema.py`):** Malformed JSON replies
-  (wrong types, `NaN`/infinite numbers, booleans where integers are required,
-  `open: [null]`, out-of-range deltas/sizes/DTEs) become explicit failed rows/steps
-  instead of aborting a run or being silently coerced. Terminal case/step outcomes
-  are appended and fsynced to JSONL checkpoints.
-- **Chronological trading-session execution & exact-bar fills (`book.py`):** Decision
-  schedules map nominal cadences strictly onto valid trading sessions within `[start, end]`
-  (deferring weekend/holiday dates to the next valid session in window, or skipping
-  cleanly when none remain), auto-exits and daily equity marks advance together along
-  one chronological trading-session timeline (zero lookahead from future exits), and
-  every close/liquidation enforces `exit_date >= entry_date`. Newly executed synthetic
-  fills require an exact-date symbol close bar (`date == entry_date`); symbols missing a
-  close on the decision session fail closed (`missing_entry_bar` / `stale_bar_rejected`)
-  rather than filling on a stale prior-day close, while prior-bar carry-forward is
-  restricted to non-fill mark-to-market and explicitly counted forced liquidations
-  (`stale_liquidation_marks`). Final liquidation occurs on the final valid trading session
-  and replaces the terminal mark cleanly; annualization uses the configured sampling
-  frequency (`365.25 / step_days` for step marks, `252` for daily trading-session marks).
-- **Frozen consumed-data provenance caching (`bench.py`, `data.py`):** Each track
-  initializes a single frozen in-memory `PriceSnapshot` / `PriceSnapshotSession`
-  **before** setup selection and model calls begin, threads that exact snapshot through
-  setup generation, hydration, prompt construction, scoring, and simulation, and hashes
-  the exact consumed in-memory price bytes into `data_digest` (immune to pre-hydration or
-  mid-run mutation of on-disk cache files). Track caches bind model ID, optional
-  `--model-revision`, endpoint base, run parameters, and SHA-256 digests of source code,
-  prompt templates, and consumed prices, written atomically. `bench.py compare` flags
-  unverified alias-only builds lacking `model_revision`.
-
-## Methodology & simulation limits
-
-All simulated outcomes carry the following explicit limitations (see `pricing.py`
-and `engine.py`):
-
-1. **Synthetic pricing, not option chains:** Option prices are modeled via
-   European Black-Scholes from split/dividend-adjusted daily underlying closes
-   (`data.py`), not historical bid/ask quotes or OPRA chains.
-2. **Constant entry-IV proxy:** Implied volatility is approximated as
-   `1.10 × trailing 20-day realized volatility` (clamped to `[0.15, 1.50]`) and
-   held constant over the life of each trade. This omits implied-volatility skew,
-   term structure, earnings IV crush, and vega P&L.
-3. **Confounded DTE effects (not theta-only):** Repricing the same target delta
-   (e.g., `0.60` delta) at `35 DTE` versus `168 DTE` selects **different strikes**
-   and **different entry premiums**. Paired P&L differences therefore combine
-   strike drift, dollar leverage, gamma/delta curvature, path dependency, and
-   theta decay — not an isolated theta-only causal effect. `run_ab.py` reports
-   entry strike drift, cost ratio, gamma, and daily theta alongside returns.
-4. **Daily-close stop evaluation & gap-through risk:** Stops are checked only at
-   daily closes. An overnight gap can fill materially worse than `-30%` (down to
-   `-100%` on a large adverse gap).
-5. **No execution friction or corporate-action nuances:** Simulations omit
-   bid-ask spreads, slippage, commissions, assignment/pin risk, discrete
-   dividends, and American early-exercise premia.
-6. **Data provenance:** Live `yfinance` history can be revised retroactively by
-   upstream providers. For reproducible comparisons, pin input caches and verify
-   the provenance digests embedded in each `scorecard_<name>.json`.
-
-## Running tests
-
-```bash
-python -m unittest discover -s tests -p "test_*.py" -v
-```
-
-## Files
-
-- `llm_client.py` — centralized endpoint normalization and origin-checked auth
-- `schema.py` — strict bounded typed validators and fsynced JSONL writer
-- `pricing.py` — Black-Scholes price, delta, gamma, daily theta, and IV proxy
-- `data.py` — inclusive daily-close fetcher/cache and fixture loader
-- `market.py` — point-in-time market context snapshots
-- `scenarios.py` — mechanical 20-day momentum setup generator
-- `engine.py` — single-trade daily-close forward-walk simulator
-- `run_ab.py` — paired DTE synthetic counterfactual study with pricing decomposition
-- `run_model_alpha.py` — Track 1 (construction alpha)
-- `book.py` — Track 2 (autonomous book simulator + metrics)
-- `bench.py` — provenance-bound orchestrator, `compare`, and offline `demo`
-- `expert_policy.py` / `run_book_expert.py` — deterministic non-LLM baseline policy
-- `fixtures/sample_prices.json` — pinned synthetic daily closes for offline demos
-
-## License
-
-MIT, see [LICENSE](LICENSE).
+- Repository: https://github.com/trevorgordon981/options-alpha-bench
+- License: MIT, see [LICENSE](LICENSE).

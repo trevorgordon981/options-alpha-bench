@@ -1,5 +1,5 @@
 """
-Autonomous book backtest — Track 2 of Byron Bench.
+Autonomous book backtest — Track 2 of options-alpha-bench.
 
 The model runs a simulated options book over a date window:
   - decision steps every `step_days` calendar days; between steps, fixed exit

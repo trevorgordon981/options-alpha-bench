@@ -1,5 +1,5 @@
 """
-Byron Bench — synthetic Black-Scholes options simulation & model scorecard harness.
+options-alpha-bench — synthetic Black-Scholes options simulation & model scorecard harness.
 
 Three tracks:
   1. construction_alpha : mechanical momentum setups; model builds one defined-risk
@@ -679,11 +679,11 @@ def demo():
     if not os.path.isfile(fixture_path):
         raise FileNotFoundError(f"Offline demo fixture missing: {fixture_path}")
 
-    with tempfile.TemporaryDirectory(prefix="byron_demo_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="options_alpha_demo_") as tmp:
         px_dir = os.path.join(tmp, "pxcache")
         fixture_sha = load_fixture_into_cache(fixture_path, px_dir)
-        old_cache = os.environ.get("BYRON_CACHE")
-        os.environ["BYRON_CACHE"] = px_dir
+        old_cache = os.environ.get("OPTIONS_ALPHA_CACHE")
+        os.environ["OPTIONS_ALPHA_CACHE"] = px_dir
         try:
             demo_basket = ["NVDA", "AAPL", "MSFT", "META", "SPY"]
             setups = scenarios.generate(
@@ -764,9 +764,9 @@ def demo():
             return report
         finally:
             if old_cache is None:
-                os.environ.pop("BYRON_CACHE", None)
+                os.environ.pop("OPTIONS_ALPHA_CACHE", None)
             else:
-                os.environ["BYRON_CACHE"] = old_cache
+                os.environ["OPTIONS_ALPHA_CACHE"] = old_cache
 
 
 if __name__ == "__main__":

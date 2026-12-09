@@ -14,7 +14,7 @@ from datetime import date, timedelta
 
 from data import path_from
 
-BASKET = ["NVDA", "AMD", "TSLA", "AAPL", "MSFT", "GOOGL", "META", "AVGO", "AMZN",
+BASKET = ["NVDA", "AMD", "ORCL", "AAPL", "MSFT", "GOOGL", "META", "AVGO", "AMZN",
           "SPY", "QQQ", "NFLX", "CRM", "MU", "COIN"]
 
 TREND = 0.05          # 20d move threshold to call a direction

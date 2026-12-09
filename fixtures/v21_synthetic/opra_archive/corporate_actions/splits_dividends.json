@@ -1,0 +1,26 @@
+{
+  "SYN_A": {
+    "splits": {
+      "2024-06-10": {
+        "ratio": 10.0
+      }
+    },
+    "dividends": {}
+  },
+  "SYN_A2X": {
+    "splits": {
+      "2024-03-13": {
+        "ratio": 6.0
+      }
+    },
+    "dividends": {}
+  },
+  "SYN_B2X": {
+    "splits": {
+      "2025-07-15": {
+        "ratio": 20.0
+      }
+    },
+    "dividends": {}
+  }
+}
